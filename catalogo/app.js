@@ -1,3 +1,6 @@
+// Scroll suave (Lenis). Desligado para quem pede menos movimento ou se a biblioteca não carregar.
+const lenis = (window.Lenis && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+  ? new Lenis({lerp:0.1, autoRaf:true, anchors:{offset:-150}}) : null;
 {
 const P = window.PRODUCTS;
 const CATS = [
@@ -57,7 +60,7 @@ function render(){
 $('q').addEventListener('input', e=>{state.q=e.target.value; render();});
 $('country').addEventListener('change', e=>{state.country=e.target.value; render();});
 $('sort').addEventListener('change', e=>{state.sort=e.target.value; render();});
-$('chips').addEventListener('click', e=>{const b=e.target.closest('button'); if(!b) return; state.cat=b.dataset.k; render(); $('list').scrollIntoView({behavior:'smooth',block:'start'});});
+$('chips').addEventListener('click', e=>{const b=e.target.closest('button'); if(!b) return; state.cat=b.dataset.k; render(); lenis ? lenis.scrollTo($('list'),{offset:-150}) : $('list').scrollIntoView({behavior:'smooth',block:'start'});});
 $('clear').addEventListener('click', ()=>{Object.assign(state,{q:'',cat:'all',country:'',sort:'name'}); render();});
 addEventListener('claude:export', e=>e.detail.setRows('#list', P.map(p=>({Produto:p.n, Tipo:TYPE[p.c], País:p.o, Detalhe:p.d, Preço:brl(p.p)}))));
 $('total').textContent = P.length;
