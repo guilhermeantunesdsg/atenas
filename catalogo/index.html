@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<base href="/catalogo/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo Atenas do Norte</title>
+<meta name="claude:search" content="Catálogo online de uma loja de vinhos, com rótulos, empório, queijos e presentes, cada um com foto, preço e botão para pedir pelo WhatsApp. O visitante busca por nome, filtra por categoria e país e ordena por preço. Visual vinho e dourado com tipografia serifada, no estilo de uma loja online de vinhos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Karla:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--wine:#511725;--deep:#2a0b13;--card:#3a101b;--line:rgba(211,174,106,.28);--gold:#d3ae6a;--gold2:#b8904d;--cream:#f3e6d3;--muted:rgba(243,230,211,.72);--tile:#f6eee2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:150px}
+body{margin:0;background:var(--deep);color:var(--cream);font:16px/1.55 Karla,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 26px;border-radius:999px;background:linear-gradient(180deg,#e6c887,#c49a55);color:#2a0b13;font-weight:700;letter-spacing:.04em;text-decoration:none;box-shadow:0 10px 30px rgba(211,174,106,.25)}
+.btn:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,.buy a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:radial-gradient(120% 90% at 80% 10%,#6a1f31 0,var(--wine) 40%,var(--deep) 100%);border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;align-items:center;padding-top:40px;padding-bottom:40px;min-height:440px}
+.logo{width:190px;height:auto;display:block;margin-bottom:28px}
+.hero h1{font-size:clamp(40px,6vw,60px)}
+.hero h1 em{color:var(--gold);font-style:italic}
+.hero p{color:var(--muted);max-width:46ch;margin:18px 0 26px}
+.hero small{display:block;margin-top:18px;color:var(--muted);font-size:14px}
+.fan{position:relative;height:360px}
+.fan div{position:absolute;bottom:0;width:30%;height:100%;display:flex;align-items:flex-end;justify-content:center}
+.fan img{max-height:100%;max-width:100%;filter:drop-shadow(0 18px 24px rgba(0,0,0,.45))}
+.fan::after{content:"";position:absolute;left:5%;right:5%;bottom:-6px;height:14px;border-radius:50%;background:radial-gradient(rgba(0,0,0,.45),transparent 70%)}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;min-height:0;padding-top:28px}.fan{height:240px}.logo{width:150px;margin-bottom:18px}}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <img class="logo" src="img/logo-atenas.png" alt="Atenas do Norte, vinhos e experiências">
+      <h1>Nossa adega, <em>na palma da mão</em>.</h1>
+      <p>Vinhos do mundo e de Diamantina, espumantes, empório, queijos artesanais e presentes. Escolha o seu e peça direto pelo WhatsApp.</p>
+      <a class="btn" href="https://wa.me/5538998484691?text=Ol%C3%A1%21%20Vim%20pelo%20cat%C3%A1logo%20da%20Atenas%20do%20Norte." target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
+      <small><span id="total"></span> produtos · Preços de dezembro de 2026</small>
+    </div>
+    <div class="fan" aria-hidden="true">
+      <div style="left:2%;height:82%"><img src="img/895985937.webp" alt=""></div>
+      <div style="left:24%;height:96%;z-index:2"><img src="img/896062316.webp" alt=""></div>
+      <div style="left:46%;height:100%;z-index:3"><img src="img/904226356.webp" alt=""></div>
+      <div style="left:68%;height:86%;z-index:2"><img src="img/895978893.webp" alt=""></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:rgba(42,11,19,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{padding-top:12px;padding-bottom:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row input,.row select{height:44px;border-radius:999px;border:1px solid var(--line);background:#3a101b;color:var(--cream);font:16px Karla,sans-serif;padding:0 18px}
+.row input{flex:1 1 240px}
+.row select{flex:0 1 190px}
+.row .n{color:var(--muted);font-size:14px;margin-left:auto}
+.row #clear{height:44px;border:0;background:none;color:var(--gold);font:500 14px Karla,sans-serif;cursor:pointer;padding:0 6px;text-decoration:underline}
+#chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}
+#chips button{flex:none;min-height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--cream);font:500 14px Karla,sans-serif;cursor:pointer;white-space:nowrap}
+#chips button[aria-pressed=true]{background:var(--gold);color:var(--deep);border-color:var(--gold)}
+@media(max-width:600px){.bar{position:static}}
+</style>
+<nav class="bar" aria-label="Filtros">
+  <div class="wrap">
+    <div class="row">
+      <input id="q" type="search" placeholder="Buscar vinho, uva, país…" aria-label="Buscar produto">
+      <select id="country" aria-label="País"></select>
+      <select id="sort" aria-label="Ordenar">
+        <option value="name">Nome (A–Z)</option>
+        <option value="asc">Menor preço</option>
+        <option value="desc">Maior preço</option>
+      </select>
+      <button id="clear" type="button">Limpar</button>
+      <span class="n" id="count"></span>
+    </div>
+    <div id="chips" role="group" aria-label="Categorias"></div>
+  </div>
+</nav>
+
+<style>
+main{padding:12px 0 40px}
+.cat{padding-top:34px}
+.cat header{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:18px}
+.cat h2{font-size:clamp(30px,4vw,40px)}
+.cat header span{color:var(--gold);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid rgba(211,174,106,.16);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.pic{position:relative;aspect-ratio:4/5;background:radial-gradient(90% 80% at 50% 40%,#fffaf2,var(--tile));display:flex;align-items:center;justify-content:center}
+.pic img{position:absolute;inset:14px;width:calc(100% - 28px);height:calc(100% - 28px);object-fit:contain}
+.pic svg{position:absolute;left:25%;top:20%;width:50%;height:60%}
+.info{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1}
+.meta{margin:0;color:var(--gold);font-size:13px}
+.card h3{font-size:22px;margin:4px 0 4px}
+.det{margin:0;color:var(--muted);font-size:14px;line-height:1.4}
+.buy{margin-top:auto;padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.buy strong{font-size:20px;color:var(--cream);font-weight:700}
+.buy a{min-height:38px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;border:1px solid var(--gold);color:var(--gold);text-decoration:none;font-size:14px;font-weight:700}
+.buy a:hover{background:var(--gold);color:var(--deep)}
+.empty{padding:60px 0;text-align:center;color:var(--muted)}
+@media(max-width:520px){.wrap{padding:0 14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card h3{font-size:19px}.info{padding:12px}.buy{flex-wrap:wrap}.buy strong{font-size:18px}.row select{flex:1 1 40%}}
+</style>
+<main class="wrap" id="list"></main>
+
+<style>
+.club{background:linear-gradient(180deg,var(--wine),#3c0f1a);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.club .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px;align-items:center;padding-top:34px;padding-bottom:34px}
+.club img{width:120px;height:auto}
+.club h2{font-size:clamp(28px,3.4vw,38px)}
+.club h2 em{color:var(--gold)}
+.club p{margin:8px 0 0;color:var(--muted)}
+@media(max-width:760px){.club .wrap{grid-template-columns:1fr;text-align:center;justify-items:center}}
+footer{padding:30px 0 46px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between}
+footer b{color:var(--cream)}
+</style>
+<section class="club">
+  <div class="wrap">
+    <img src="img/logo-clube.png" alt="Clube Atenas">
+    <div>
+      <h2>Membros do Clube Atenas têm <em>12% de desconto</em></h2>
+      <p>Em qualquer compra na loja ou pelo WhatsApp, além da seleção mensal entregue em casa.</p>
+    </div>
+    <a class="btn" href="https://www.atenasdonorte.com.br/clube" target="_blank" rel="noopener">Conhecer o clube</a>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <span><b>Atenas do Norte</b> · Praça do Mercado Velho, 134, Centro, Diamantina/MG</span>
+    <span>WhatsApp <b>(38) 99848-4691</b></span>
+    <span>Preços sujeitos a alteração e à disponibilidade em estoque. Imagens ilustrativas.</span>
+  </div>
+</footer>
+
+<script src="products.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
